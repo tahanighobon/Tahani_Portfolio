@@ -227,6 +227,12 @@ body:not(.ready) .hero-copy>*{animation-play-state:paused}
 @media(max-width:1100px){.uni.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.uni.c3{grid-template-columns:1fr}}
 
+ /* STEAM playlist tile */
+.vid.pl{display:grid;place-items:center;align-content:center;gap:.8rem;text-align:center;color:var(--paper);border:1px solid rgba(255,255,255,.14);background:radial-gradient(circle at 20% 25%,rgba(116,212,226,.35),transparent 55%),radial-gradient(circle at 82% 82%,rgba(242,180,90,.3),transparent 55%),var(--ink2)}
+.vid.pl::after{content:"▶";position:static;inset:auto;width:4.2rem;height:4.2rem;border-radius:50%;background:var(--amber);color:var(--ink);font-size:1.6rem;display:grid;place-items:center;padding-left:.2rem;text-shadow:none}
+.vid.pl b{font:800 clamp(1.5rem,3.4vw,2.6rem)/1.05 var(--f1)}
+.vid.pl small{font:500 1rem var(--f1);color:var(--cyan)}
+ 
 </style>
 </head>
 <body class="lock">
@@ -326,21 +332,15 @@ body:not(.ready) .hero-copy>*{animation-play-state:paused}
     <h2>Sample Work</h2>
     <nav class="worknav" aria-label="Sample work sections"><a class="mini" href="#steam">STEAM educational videos</a><a class="mini" href="#games">Games, virtual experiences and interactive simulations</a><a class="mini" href="#scenes">3D scenes</a></nav>
 
-    <div class="sub-sec" id="steam">
-      <h3 class="st">STEAM educational videos</h3>
-      <p class="sub">A playlist of educational videos I created to teach STEAM topics.</p>
-      <div class="vids one">
+    <div class="vids one">
         <div class="item">
-          <div class="vid" style="cursor:auto">
-            <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLIWu9DyROX84" title="STEAM Projects &amp; Learning playlist" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-          </div>
+          <button class="vid pl" id="steamTile" aria-label="Play STEAM Projects & Learning playlist"><b>STEAM Projects<br>&amp; Learning</b><small>Educational video playlist</small></button>
           <div class="cap">
             <span>STEAM Projects &amp; Learning<br><small>Educational video playlist</small></span>
             <a class="mini" href="https://www.youtube.com/playlist?list=PLIWu9DyROX84" target="_blank" rel="noopener">Open on YouTube</a>
           </div>
         </div>
       </div>
-    </div>
 
     <div class="sub-sec" id="games">
       <h3 class="st">Games, virtual experiences and interactive simulations</h3>
@@ -518,7 +518,12 @@ function ytTile(v){
   b.innerHTML=`<img loading="lazy" alt="${v.title||''}" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg">`;b.onclick=()=>openVideo(v);return b}
 GAMES.forEach(g=>item($('#gameGrid'),g,ytTile(g)));
 SCENES.forEach(v=>item($('#reel'),{title:''},ytTile(v)));
-
+/* STEAM playlist: set thumb to any video id from the playlist to use its real thumbnail */
+const STEAM={list:"PLIWu9DyROX84",thumb:""};
+function openPlaylist(){$('#mTitle').textContent='STEAM Projects & Learning';$('#mOpen').href='https://www.youtube.com/playlist?list='+STEAM.list;$('#mBody').className='modal-body video';
+  $('#mBody').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${STEAM.list}&autoplay=1&rel=0" title="STEAM Projects & Learning" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;modal.hidden=false;document.body.style.overflow='hidden';$('#mClose').focus()}
+(function(){const t=$('#steamTile');if(STEAM.thumb){t.className='vid';t.innerHTML=`<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${STEAM.thumb}/hqdefault.jpg">`}t.onclick=openPlaylist})();
+ 
 /* CV content */
 const li=a=>a.map(x=>Array.isArray(x)?`<li>${x[0]}<ul class="bl sub">${li(x[1])}</ul></li>`:`<li>${x}</li>`).join('');
 $('#skills').innerHTML=Object.entries(SKILLS).map(([k,v])=>`<div><p class="small" style="margin:0 0 .5rem">${k}</p><div class="chips">${v.map(s=>`<span>${s}</span>`).join('')}</div></div>`).join('');
